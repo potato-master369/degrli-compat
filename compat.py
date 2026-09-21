@@ -13,6 +13,7 @@ import os
 
 print("Degrli-compat v1.0.0");
 print("======================\n\n");
+print("\033[4mTHIS PROJECT HAS BEEN DEPRECATED AS THE DESKTOP-GREMLIN-LINUX FORMAT HAS CHANGED. IT WILL NOT WORK WITH MODERN VERSIONS OF DESKTOP-GREMLIN-LINUX!!!\033[0m");
 path = input("Full path to Desktop_Gremlin assetpack (/.../.../...) or relative path (./...) excluding the / at the back (e.g. /home/ebayan/vscode/degrli-compat/Cafe or Cafe): ")
 
 configtxt = Path(path + "/config.txt")
@@ -53,7 +54,8 @@ EMOTE4 = 0
 with open(path + "/config.txt", "r") as f:
     for line in f:
         clean = line.rstrip('\n')
-        if len(clean) > 1 and clean[0] + clean[1] == "//":
+        print(f"line is: |{clean}|")
+        if not clean or clean.startswith("#") or ("#" in clean[:2]) or clean.startswith("//") or ("//" in clean[:3]):
             print("[parser] Debug: Comment")
             continue
         elif len(clean) == 0 or clean[0] == " ":
